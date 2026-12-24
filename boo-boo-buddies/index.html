@@ -253,7 +253,7 @@ const [BG,b]=mk(W,H);
 }
 
 /* ================= game state ================= */
-const CARE={food:['YUM YUM!','NOM NOM!','TASTY!'],water:['SLURP!','AHHH!','SO FRESH!'],bandaid:['ALL PATCHED!','OUCHIE GONE!','BETTER!'],medicine:['NOT DIZZY!','BLEH... BETTER!','WOW!'],cuddle:['SO COZY!','LOVE YOU!','SNUGGLES!']};
+const CARE={food:['YUM YUM!','NOM NOM!','TASTY!'],water:['SLURP!','AHHH!','SO FRESH!'],bandaid:['ALL PATCHED!','OUCHIE GONE!','BETTER!'],medicine:['MMM, GRAPE!','YUMMY MEDICINE!','MORE PLEASE!'],cuddle:['SO COZY!','LOVE YOU!','SNUGGLES!']};
 const TOOLS=['food','water','bandaid','medicine','cuddle'];
 const slot=i=>({x:4+i*31,y:105,w:28,h:20});
 const HURT=['got bumped in a battle','is tuckered out from a battle','took a tumble in a battle','feels wobbly after a big battle'];
@@ -274,6 +274,7 @@ const SFX={
   stick:()=>{noise(.03,0,.12);tone(880,.06,'square',.02,.06);tone(1320,.08,'square',.08,.06)},
   sparkle:()=>[1568,2093,2637,3136].forEach((f,i)=>tone(f,.06,'square',i*.05,.04)),
   boing:()=>tone(180,.18,'square',0,.06,540),
+  yum:()=>[660,784,988,1319].forEach((f,i)=>tone(f,.08,'triangle',i*.08,.14)),
   yuck:()=>{tone(220,.12,'square',0,.06,160);tone(180,.18,'square',.13,.06,120)},
   nope:()=>{tone(392,.08,'square',0,.06);tone(262,.12,'square',.09,.06)},
   giggle:()=>[784,988,880,1175].forEach((f,i)=>tone(f,.05,'square',i*.06,.05)),
@@ -366,7 +367,7 @@ const ACT={
     const pr={spr:SPOON,x:pet.x+40,y:pet.y+22,drop:performance.now()};props.push(pr);
     for(let i=0;i<10;i++){pr.x=Math.round(pet.x+40-i*2.1);await sleep(35)}
     face='eat';await sleep(300);props=props.filter(x=>x!==pr);
-    face='yuck';SFX.yuck();await setPose('shake',480);
+    face='lap';SFX.yum();emit(pet.x+17,pet.y+20,'heart',4,{c:'#ff5a78',speed:.9,a:-Math.PI/2,spread:1.8,g:-.03,life:50});pop('MMM!',pet.x+30,pet.y+14,'yl');await setPose('squish',420);
     cur.dizzy=false;emit(pet.x+17,pet.y+4,'star',12,{c:YL,speed:1.8,g:.04});SFX.sparkle();
     face='excited';await setPose('hop',360);
   },
