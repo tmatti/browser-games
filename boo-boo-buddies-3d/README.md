@@ -5,9 +5,9 @@ A 3D creature care center. Walk Nurse Poppy around while the buddies roam, play,
 Open `index.html` in a browser to play (it needs the internet, because it loads three.js and a font).
 
 - **Move:** arrow keys or WASD, click or tap the floor, or the round pad on a touch screen. Drag to look around.
-- **Big button:** Space. Picks things up, fills bowls, cleans messes and starts caring for a buddy.
-- **Caring up close:** rub a buddy to cuddle it, tap a boo-boo to stick on a bandage, tap something on the tray to give it.
-- **Keys 1 to 5:** use something on the tray. **H** hugs, **C** picks a buddy up.
+- **Set out food, water and treats:** tap the buttons at the bottom (keys 1 to 3) and they land on the floor in front of the nurse. Hungry buddies come and eat on their own. Refill any bowl by walking up to it.
+- **Big button:** Space. Starts caring for a buddy, fills a bowl, cleans a mess, or finishes a bath or bedtime trip.
+- **Caring up close:** drag a bandage or medicine from the bottom onto the buddy, or just tap it and it flies there. Rub the buddy to cuddle. **H** hugs, **C** picks a buddy up.
 
 New jobs arrive over the first four days: bandages, medicine, baths, then naps. Progress saves in the browser.
 
